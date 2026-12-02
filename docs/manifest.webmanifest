@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "Archive 2077 Public Player",
+  "short_name": "Archive 2077",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#080b0e",
+  "background_color": "#080b0e",
+  "icons": [
+    { "src": "./artwork/amber-relay.png", "sizes": "600x600", "type": "image/png" }
+  ]
+}

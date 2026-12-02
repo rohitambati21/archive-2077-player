@@ -1,0 +1,58 @@
+{
+  "tracks": [
+    {
+      "id": "amber-relay",
+      "title": "Amber Relay",
+      "collection": "Archive 2077 Demo Sessions",
+      "track_number": 1,
+      "description": "A ticking pulse and a syncopated, plucked melody move through four bass notes.",
+      "bpm": 112,
+      "filename": "01-amber-relay.wav",
+      "audio": "audio/01-amber-relay.wav",
+      "artwork": "artwork/amber-relay.png",
+      "size_bytes": 3244544,
+      "sha256": "31411cf80bba46ae3a0ae8759b687f7a8a09a5e0be7e5f3d2b89a2cb57401b73",
+      "duration_seconds": 18.39286,
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "format": "PCM WAV (16-bit)",
+      "artwork_alt": "Amber Relay: stacked traces from the track waveform on a dark background."
+    },
+    {
+      "id": "tidal-memory",
+      "title": "Tidal Memory",
+      "collection": "Archive 2077 Demo Sessions",
+      "track_number": 2,
+      "description": "Soft electric-piano chords ring out under a high answering phrase.",
+      "bpm": 84,
+      "filename": "02-tidal-memory.wav",
+      "audio": "audio/02-tidal-memory.wav",
+      "artwork": "artwork/tidal-memory.png",
+      "size_bytes": 4252544,
+      "sha256": "191bb4be845fab9333b8fba75cf90a52ce28ce0e1fbfcc94188de21cb3897f1a",
+      "duration_seconds": 24.10714,
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "format": "PCM WAV (16-bit)",
+      "artwork_alt": "Tidal Memory: stacked traces from the track waveform on a dark background."
+    },
+    {
+      "id": "last-platform",
+      "title": "Last Platform",
+      "collection": "Archive 2077 Demo Sessions",
+      "track_number": 3,
+      "description": "A quick bass ostinato and dry percussion trade accents with a bright synth line.",
+      "bpm": 128,
+      "filename": "03-last-platform.wav",
+      "audio": "audio/03-last-platform.wav",
+      "artwork": "artwork/last-platform.png",
+      "size_bytes": 2866544,
+      "sha256": "6bf322c02c254f20fe91604d734e975d02df282502a26f5671d718a4c78c450d",
+      "duration_seconds": 16.25,
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "format": "PCM WAV (16-bit)",
+      "artwork_alt": "Last Platform: stacked traces from the track waveform on a dark background."
+    }
+  ]
+}

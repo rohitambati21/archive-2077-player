@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b0e">
+  <meta name="description" content="Archive 2077 is a browser audio player that recognizes local music by its contents.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Archive 2077 — Public Player</title>
+  <link rel="icon" href="./artwork/amber-relay.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./audio-tools.js"></script>
+  <script defer src="./audio-cache.js"></script>
+  <script defer src="./audio-engine.js"></script>
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="masthead frame">
+    <a class="wordmark" href="./">ARCHIVE <span>2077_</span></a>
+    <span class="edition">PUBLIC PLAYER</span>
+  </header>
+  <main class="frame">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="intro">
+        <h1 id="page-title">Archive <br>2077<span>_</span></h1>
+        <p>A music player that recognizes a file by its contents, even after you rename it.</p>
+        <div class="actions">
+          <button id="play-demo" class="primary" disabled>Play a demo track</button>
+          <a class="button" href="#local-matching">Try local matching ↓</a>
+        </div>
+      </div>
+      <section class="panel match-panel" id="local-matching" aria-labelledby="local-title" tabindex="-1">
+        <h2 id="local-title">Local matching</h2>
+        <ol>
+          <li><a href="./archive-2077-demo-wavs.zip" download>Download the three WAVs</a> and extract the ZIP.</li>
+          <li>Rename any WAV, then choose the extracted folder.</li>
+        </ol>
+        <div class="actions">
+          <button id="choose-folder" disabled>Choose folder</button>
+          <button id="choose-files" class="text-button" disabled>Choose WAVs instead</button>
+          <input id="folder-input" type="file" webkitdirectory multiple hidden>
+          <input id="files-input" type="file" accept=".wav,audio/wav" multiple hidden>
+        </div>
+        <p class="privacy">Files selected here stay on this device. The browser matches their byte size and SHA-256 checksum.</p>
+        <p id="match-status" class="match-status" role="status" hidden></p>
+      </section>
+    </section>
+
+    <section class="panel player" aria-labelledby="now-playing">
+      <div class="player-header">
+        <h2 id="now-playing">Now playing</h2>
+        <p class="mode" id="mode" role="status">Demo mode · hosted audio</p>
+      </div>
+      <div class="player-body">
+        <img id="current-art" class="current-art" alt="" width="84" height="84" hidden>
+        <div class="player-controls">
+          <p id="current-title" class="current-title" aria-live="polite">Choose a track</p>
+          <p id="current-source" class="source">Three original instrumentals ready to stream.</p>
+          <div class="timeline">
+            <time id="elapsed">0:00</time>
+            <input id="seek" type="range" aria-label="Seek" min="0" max="1" step="0.05" value="0" disabled>
+            <time id="duration">0:00</time>
+          </div>
+          <div class="transport">
+            <button id="previous" aria-label="Previous track" disabled>⏮</button>
+            <button id="play-pause" class="play" disabled>Play</button>
+            <button id="next" aria-label="Next track" disabled>⏭</button>
+            <label class="volume">Volume <input id="volume" type="range" min="0" max="1" step="0.01" value="1"></label>
+          </div>
+        </div>
+      </div>
+      <p id="playback-status" class="notice" role="status" hidden></p>
+      <audio id="archive-audio" hidden playsinline></audio>
+    </section>
+
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-header">
+        <h2 id="catalog-title">Archive 2077 Demo Sessions</h2>
+        <label class="search">Search tracks <input id="search" type="search" placeholder="Title or description" disabled></label>
+      </div>
+      <div id="tracks" class="track-list"></div>
+      <p id="no-results" role="status" hidden>No tracks match your search.</p>
+      <template id="track-template">
+        <article class="panel track">
+          <img class="cover" alt="" width="420" height="248">
+          <div class="track-body">
+            <h3></h3>
+            <p class="specs"></p>
+            <p class="description"></p>
+            <p class="local-badge" hidden></p>
+            <button class="track-play" type="button">Play track</button>
+          </div>
+        </article>
+      </template>
+    </section>
+  </main>
+  <footer class="frame site-footer">
+    <div>
+      <button id="save-offline" disabled>Save offline</button>
+      <p id="offline-status" role="status">Save the app and all three demo tracks in this browser.</p>
+    </div>
+    <a href="https://github.com/rohitambati21/archive-2077-player">View source on GitHub ↗</a>
+  </footer>
+  <noscript>This player needs JavaScript for playback controls, local matching and offline saving.</noscript>
+</body>
+</html>
